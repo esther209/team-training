@@ -1,0 +1,888 @@
+<!--
+============================================================
+KAJABI TEMPLATE — Team Training Landing Page
+============================================================
+HOW TO USE:
+1. Kajabi → Website → Pages → Add New Page → Choose "Blank"
+2. Add a "Custom Code" section (the </> icon)
+3. Select all the default code in the editor → Delete it
+4. Paste THIS ENTIRE FILE into the code editor
+5. Save & Publish
+
+IMPORTANT: This template hides Kajabi's default header/footer
+so the page looks fully custom. If you want Kajabi's nav to
+show, remove the .kj-hide-chrome style block below.
+
+LINKS TO UPDATE:
+- "Join for Free" button in the nav         → your membership URL
+- "Start Your Training" hero CTA            → your quote page URL
+- "Request a Quote" pricing CTA             → your quote page URL
+- "Build a Custom Program" pricing CTA      → your quote page URL + ?type=custom
+- Footer links (Privacy, Terms, etc.)       → your actual pages
+============================================================
+-->
+
+<!-- Hide Kajabi chrome (header, footer, navigation) -->
+<style>
+  .kj-template-header,
+  .kj-template-footer,
+  header.header,
+  footer.footer,
+  .kj-nav,
+  .kj-header { display: none !important; }
+  body, .kj-template, .kj-page {
+    background: #0B0B0F !important;
+    padding: 0 !important; margin: 0 !important;
+  }
+  .kj-section { padding: 0 !important; max-width: 100% !important; }
+  .kj-row, .kj-col { padding: 0 !important; max-width: 100% !important; }
+</style>
+
+<!-- Google Fonts -->
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+</style>
+
+<style>
+  /* ── RESET & BASE ────────────────────────────────── */
+  .mmi *, .mmi *::before, .mmi *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  .mmi { font-family: 'Inter', sans-serif; background: #0B0B0F; color: #FFFFFF; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  .mmi a { text-decoration: none; color: inherit; }
+  .mmi ul { list-style: none; }
+  .mmi img { max-width: 100%; display: block; }
+
+  /* ── VARIABLES ────────────────────────────────────── */
+  .mmi {
+    --red: #E63946;
+    --red-hover: #D12A36;
+    --bg: #0B0B0F;
+    --bg-card: #141419;
+    --bg-card-hover: #1A1A22;
+    --border: #2A2A35;
+    --text: #FFFFFF;
+    --text-muted: #9A9AAF;
+    --max-width: 1200px;
+  }
+  .mmi .container { max-width: var(--max-width); margin: 0 auto; padding: 0 24px; }
+
+  /* ── NAVIGATION ──────────────────────────────────── */
+  .mmi .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(11,11,15,.85);
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255,255,255,.06);
+  }
+  .mmi .nav-inner {
+    max-width: var(--max-width); margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: center; justify-content: space-between; height: 72px;
+  }
+  .mmi .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    font-weight: 800; font-size: 13px; letter-spacing: 2px; text-transform: uppercase;
+  }
+  .mmi .nav-logo-icon {
+    width: 36px; height: 36px; background: var(--red); border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 18px;
+  }
+  .mmi .nav-links { display: flex; align-items: center; gap: 32px; }
+  .mmi .nav-links a {
+    font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--text-muted); transition: color .2s;
+  }
+  .mmi .nav-links a:hover { color: #fff; }
+  .mmi .btn-red {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--red); color: #fff; padding: 12px 24px;
+    border-radius: 8px; font-size: 13px; font-weight: 700;
+    letter-spacing: .5px; border: none; cursor: pointer;
+    transition: background .2s, transform .1s;
+  }
+  .mmi .btn-red:hover { background: var(--red-hover); transform: translateY(-1px); }
+  .mmi .btn-outline {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: transparent; color: #fff; padding: 12px 24px;
+    border-radius: 8px; font-size: 13px; font-weight: 700;
+    letter-spacing: .5px; border: 2px solid var(--border); cursor: pointer;
+    transition: border-color .2s, transform .1s;
+  }
+  .mmi .btn-outline:hover { border-color: #fff; transform: translateY(-1px); }
+
+  /* Mobile nav toggle */
+  .mmi .nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
+  .mmi .nav-toggle span { display: block; width: 24px; height: 2px; background: #fff; margin: 5px 0; transition: .3s; }
+
+  /* ── HERO ─────────────────────────────────────────── */
+  .mmi .hero {
+    position: relative; min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center; padding: 120px 24px 80px; overflow: hidden;
+  }
+  .mmi .hero-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(11,11,15,.3) 0%, rgba(11,11,15,.7) 50%, #0B0B0F 100%),
+                linear-gradient(135deg, #0B0B0F 0%, #1a2332 50%, #0B0B0F 100%);
+    background-size: cover;
+  }
+  .mmi .hero-bg::after {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 60% 50%, rgba(30,80,80,.25) 0%, transparent 60%);
+  }
+  .mmi .hero-content { position: relative; z-index: 2; max-width: 900px; }
+  .mmi .hero h1 {
+    font-size: clamp(40px, 6vw, 72px); font-weight: 900; line-height: 1.05;
+    letter-spacing: -2px; margin-bottom: 24px; text-transform: uppercase; color: #fff;
+  }
+  .mmi .hero p {
+    font-size: clamp(16px, 2vw, 20px); color: var(--text-muted);
+    max-width: 600px; margin: 0 auto 40px; line-height: 1.6;
+  }
+  .mmi .hero .btn-red { padding: 16px 36px; font-size: 14px; }
+  .mmi .play-btn {
+    width: 80px; height: 80px; border-radius: 50%;
+    background: rgba(255,255,255,.15); backdrop-filter: blur(10px);
+    border: 2px solid rgba(255,255,255,.3);
+    display: flex; align-items: center; justify-content: center;
+    margin: 40px auto 0; cursor: pointer; transition: background .3s;
+  }
+  .mmi .play-btn:hover { background: rgba(255,255,255,.25); }
+  .mmi .play-btn svg { width: 28px; height: 28px; fill: #fff; margin-left: 4px; }
+
+  /* ── LOGO BAR ─────────────────────────────────────── */
+  .mmi .logo-bar {
+    padding: 60px 0; border-top: 1px solid rgba(255,255,255,.06);
+    border-bottom: 1px solid rgba(255,255,255,.06);
+  }
+  .mmi .logo-bar-inner {
+    display: flex; align-items: center; justify-content: center;
+    gap: 48px; flex-wrap: wrap; opacity: .4;
+  }
+  .mmi .logo-bar-inner span {
+    font-size: 18px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  /* ── SECTION SHARED ──────────────────────────────── */
+  .mmi .section { padding: 100px 0; }
+  .mmi .section-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--red); margin-bottom: 16px;
+  }
+  .mmi .section-heading {
+    font-size: clamp(32px, 4vw, 52px); font-weight: 900;
+    line-height: 1.1; letter-spacing: -1px; margin-bottom: 20px; color: #fff;
+  }
+  .mmi .section-sub {
+    font-size: 17px; color: var(--text-muted); max-width: 560px; line-height: 1.7;
+  }
+
+  /* ── SKILLS SECTION ──────────────────────────────── */
+  .mmi .skills { padding: 100px 0; }
+  .mmi .skills-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  }
+  .mmi .skills-list { margin-top: 32px; }
+  .mmi .skills-list li {
+    display: flex; align-items: flex-start; gap: 14px;
+    padding: 14px 0; font-size: 17px; color: var(--text-muted); line-height: 1.5;
+  }
+  .mmi .check-icon {
+    flex-shrink: 0; width: 24px; height: 24px; background: var(--red);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    margin-top: 2px;
+  }
+  .mmi .check-icon svg { width: 14px; height: 14px; fill: #fff; }
+  .mmi .skills-visual {
+    background: var(--bg-card); border-radius: 16px; border: 1px solid var(--border);
+    padding: 40px; min-height: 400px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .mmi .skills-visual::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at center, rgba(230,57,70,.08) 0%, transparent 70%);
+  }
+  .mmi .skills-visual-text {
+    position: relative; text-align: center; color: var(--text-muted);
+    font-size: 14px; letter-spacing: 2px; text-transform: uppercase;
+  }
+
+  /* ── STATS SECTION ───────────────────────────────── */
+  .mmi .stats {
+    padding: 80px 0; text-align: center;
+    border-top: 1px solid rgba(255,255,255,.06);
+    border-bottom: 1px solid rgba(255,255,255,.06);
+  }
+  .mmi .stats .section-heading { margin-bottom: 60px; }
+  .mmi .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .mmi .stat-card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 48px 32px; position: relative; overflow: hidden;
+  }
+  .mmi .stat-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--red);
+  }
+  .mmi .stat-number {
+    font-size: clamp(42px, 5vw, 64px); font-weight: 900;
+    letter-spacing: -2px; color: var(--red); margin-bottom: 8px;
+  }
+  .mmi .stat-label { font-size: 15px; color: var(--text-muted); }
+
+  /* ── TRAINING ROI SECTION ────────────────────────── */
+  .mmi .training-roi { padding: 100px 0; }
+  .mmi .roi-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  }
+  .mmi .roi-visual {
+    background: var(--bg-card); border-radius: 16px; border: 1px solid var(--border);
+    overflow: hidden; position: relative;
+  }
+  .mmi .roi-visual-header {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    padding: 32px; text-align: center;
+  }
+  .mmi .roi-visual-header h4 {
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--text-muted); margin-bottom: 12px;
+  }
+  .mmi .roi-visual-header .big-num { font-size: 48px; font-weight: 900; color: #4ECDC4; }
+  .mmi .roi-visual-body { padding: 24px 32px; }
+  .mmi .roi-bar { margin-bottom: 16px; }
+  .mmi .roi-bar-label {
+    display: flex; justify-content: space-between; font-size: 12px;
+    color: var(--text-muted); margin-bottom: 6px; text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .mmi .roi-bar-track {
+    height: 8px; background: rgba(255,255,255,.06); border-radius: 4px; overflow: hidden;
+  }
+  .mmi .roi-bar-fill { height: 100%; border-radius: 4px; transition: width 1s ease; }
+  .mmi .roi-bar-fill.green { background: #4ECDC4; }
+  .mmi .roi-bar-fill.red { background: var(--red); }
+  .mmi .roi-bar-fill.blue { background: #5B7FFF; }
+  .mmi .roi-features { margin-top: 32px; }
+  .mmi .roi-features li {
+    display: flex; align-items: flex-start; gap: 14px;
+    padding: 12px 0; font-size: 16px; color: var(--text-muted); line-height: 1.5;
+  }
+
+  /* ── EXECUTION SYSTEMS SECTION ───────────────────── */
+  .mmi .execution { padding: 100px 0; }
+  .mmi .execution-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  }
+  .mmi .execution-list { margin-top: 32px; }
+  .mmi .execution-list li {
+    display: flex; align-items: flex-start; gap: 14px;
+    padding: 12px 0; font-size: 16px; color: var(--text-muted); line-height: 1.5;
+  }
+  .mmi .execution-visual {
+    background: var(--bg-card); border-radius: 16px; border: 1px solid var(--border);
+    padding: 40px; min-height: 400px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .mmi .execution-visual::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at center, rgba(78,205,196,.06) 0%, transparent 70%);
+  }
+  .mmi .mini-dashboard { position: relative; width: 100%; max-width: 360px; }
+  .mmi .mini-dashboard-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.06); font-size: 13px;
+  }
+  .mmi .mini-dashboard-row span:first-child { color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+  .mmi .mini-dashboard-row span:last-child { font-weight: 700; color: #4ECDC4; }
+
+  /* ── CERTIFICATIONS SECTION ──────────────────────── */
+  .mmi .certifications { padding: 100px 0; }
+  .mmi .cert-header { text-align: center; margin-bottom: 60px; }
+  .mmi .cert-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px;
+  }
+  .mmi .cert-card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 16px; overflow: hidden; transition: transform .2s, border-color .2s;
+  }
+  .mmi .cert-card:hover { transform: translateY(-4px); border-color: rgba(255,255,255,.15); }
+  .mmi .cert-card-img {
+    height: 160px; display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .mmi .cert-card-img.paid-media { background: linear-gradient(135deg, #1a1a2e 0%, #0d1b2a 100%); }
+  .mmi .cert-card-img.analytics { background: linear-gradient(135deg, #1b2a1a 0%, #0d2a1b 100%); }
+  .mmi .cert-card-img.strategy { background: linear-gradient(135deg, #2a1a1a 0%, #2a0d1b 100%); }
+  .mmi .cert-card-img.social { background: linear-gradient(135deg, #1a1a2a 0%, #1b0d2a 100%); }
+  .mmi .cert-card-img.email { background: linear-gradient(135deg, #2a2a1a 0%, #2a1b0d 100%); }
+  .mmi .cert-card-img.advanced { background: linear-gradient(135deg, #0d1b2a 0%, #1a2a1a 100%); }
+  .mmi .cert-card-img-label {
+    font-size: 12px; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: rgba(255,255,255,.6);
+  }
+  .mmi .cert-card-body { padding: 20px 24px; }
+  .mmi .cert-card-body h4 { font-size: 16px; font-weight: 700; margin-bottom: 8px; color: #fff; }
+  .mmi .cert-card-meta {
+    display: flex; gap: 16px; font-size: 12px; color: var(--text-muted);
+    text-transform: uppercase; letter-spacing: 1px;
+  }
+
+  /* ── RESULTS / TESTIMONIALS ──────────────────────── */
+  .mmi .results { padding: 100px 0; }
+  .mmi .results-header { text-align: center; margin-bottom: 60px; }
+  .mmi .results-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 24px;
+  }
+  .mmi .result-card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 36px; position: relative;
+  }
+  .mmi .result-card-metric {
+    font-size: 36px; font-weight: 900; color: var(--red); margin-bottom: 4px;
+  }
+  .mmi .result-card-metric-label {
+    font-size: 12px; color: var(--text-muted); text-transform: uppercase;
+    letter-spacing: 1.5px; margin-bottom: 20px;
+  }
+  .mmi .result-card-quote {
+    font-size: 16px; line-height: 1.7; color: var(--text-muted);
+    margin-bottom: 24px; font-style: italic;
+  }
+  .mmi .result-card-author { display: flex; align-items: center; gap: 12px; }
+  .mmi .result-card-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--red), #ff6b6b);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 14px; color: #fff;
+  }
+  .mmi .result-card-name { font-size: 14px; font-weight: 700; color: #fff; }
+  .mmi .result-card-role { font-size: 12px; color: var(--text-muted); }
+
+  /* ── PRICING SECTION ─────────────────────────────── */
+  .mmi .pricing { padding: 100px 0; }
+  .mmi .pricing-header { text-align: center; margin-bottom: 60px; }
+  .mmi .pricing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; max-width: 900px; margin: 0 auto; }
+  .mmi .price-card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 20px; padding: 44px 36px; display: flex; flex-direction: column;
+    transition: transform .2s, border-color .2s;
+  }
+  .mmi .price-card:hover { transform: translateY(-4px); border-color: rgba(255,255,255,.15); }
+  .mmi .price-card-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--red); margin-bottom: 12px;
+  }
+  .mmi .price-card h3 { font-size: 24px; font-weight: 800; margin-bottom: 8px; color: #fff; }
+  .mmi .price-card .price-desc {
+    font-size: 15px; color: var(--text-muted); margin-bottom: 24px; line-height: 1.5;
+  }
+  .mmi .price-card .price-amount {
+    font-size: 13px; font-weight: 700; letter-spacing: 1px;
+    text-transform: uppercase; color: var(--text-muted); margin-bottom: 24px;
+  }
+  .mmi .price-card .price-amount span {
+    font-size: 36px; font-weight: 900; color: #fff; letter-spacing: -1px;
+  }
+  .mmi .price-card .price-cta { margin-bottom: 32px; }
+  .mmi .price-card .price-cta a { width: 100%; justify-content: center; }
+  .mmi .price-features li {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 10px 0; font-size: 15px; color: var(--text-muted);
+  }
+
+  /* ── BUILT FOR TEAMS ─────────────────────────────── */
+  .mmi .built-for { padding: 100px 0; }
+  .mmi .built-for-header { text-align: center; margin-bottom: 60px; }
+  .mmi .built-for-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; max-width: 900px; margin: 0 auto; }
+  .mmi .built-for-card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 40px;
+  }
+  .mmi .built-for-card h4 {
+    font-size: 11px; font-weight: 700; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--red); margin-bottom: 16px;
+  }
+  .mmi .built-for-card h3 { font-size: 22px; font-weight: 800; margin-bottom: 12px; color: #fff; }
+  .mmi .built-for-card p { font-size: 15px; color: var(--text-muted); line-height: 1.7; }
+
+  /* ── INSTRUCTORS SECTION ──────────────────────────── */
+  .mmi .instructors { padding: 100px 0; }
+  .mmi .instructors-header { text-align: center; margin-bottom: 60px; }
+  .mmi .instructors-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 24px;
+    max-width: 900px; margin: 0 auto;
+  }
+  .mmi .instructor-card { text-align: center; }
+  .mmi .instructor-avatar {
+    width: 120px; height: 120px; border-radius: 50%; margin: 0 auto 16px;
+    background: linear-gradient(135deg, var(--bg-card), #1f1f2e);
+    border: 2px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px; font-weight: 800; color: var(--text-muted);
+  }
+  .mmi .instructor-card h4 { font-size: 16px; font-weight: 700; margin-bottom: 4px; color: #fff; }
+  .mmi .instructor-card p { font-size: 13px; color: var(--text-muted); }
+
+  /* ── FINAL CTA ───────────────────────────────────── */
+  .mmi .final-cta {
+    padding: 120px 0; text-align: center;
+    background: linear-gradient(180deg, var(--bg) 0%, #111118 100%);
+    border-top: 1px solid rgba(255,255,255,.06);
+  }
+  .mmi .final-cta .section-heading { margin-bottom: 24px; }
+  .mmi .final-cta p { color: var(--text-muted); font-size: 17px; margin-bottom: 40px; max-width: 540px; margin-left: auto; margin-right: auto; }
+  .mmi .cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+  /* ── FOOTER ───────────────────────────────────────── */
+  .mmi .mmi-footer {
+    padding: 48px 0; border-top: 1px solid rgba(255,255,255,.06);
+    text-align: center; font-size: 13px; color: var(--text-muted);
+  }
+  .mmi .footer-links { display: flex; justify-content: center; gap: 24px; margin-bottom: 16px; }
+  .mmi .footer-links a:hover { color: #fff; }
+
+  /* ── RESPONSIVE ───────────────────────────────────── */
+  @media (max-width: 900px) {
+    .mmi .nav-links { display: none; }
+    .mmi .nav-toggle { display: block; }
+    .mmi .nav-links.open {
+      display: flex; flex-direction: column; gap: 0;
+      position: absolute; top: 72px; left: 0; right: 0;
+      background: rgba(11,11,15,.97); backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .mmi .nav-links.open a { padding: 16px 24px; border-bottom: 1px solid rgba(255,255,255,.04); }
+    .mmi .skills-grid, .mmi .roi-grid, .mmi .execution-grid { grid-template-columns: 1fr; gap: 40px; }
+    .mmi .execution-grid .execution-visual { order: -1; }
+    .mmi .stats-grid { grid-template-columns: 1fr; }
+    .mmi .pricing-grid { grid-template-columns: 1fr; }
+    .mmi .built-for-grid { grid-template-columns: 1fr; }
+    .mmi .results-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<!-- ============================================================ -->
+<!-- PAGE CONTENT — All wrapped in .mmi for CSS scoping           -->
+<!-- ============================================================ -->
+<div class="mmi">
+
+  <!-- ════════════════ NAVIGATION ════════════════ -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <div class="nav-logo-icon">M</div>
+        <span>The Modern Marketing Institute</span>
+      </a>
+      <div class="nav-links" id="mmiNavLinks">
+        <a href="#">Certifications</a>
+        <a href="#">Resources</a>
+        <a href="#">Membership</a>
+        <a href="#" style="color:#fff;">Team Training</a>
+        <!-- UPDATE: Change href to your Kajabi membership/join page -->
+        <a href="#" class="btn-red" style="margin-left: 8px;">Join for Free</a>
+      </div>
+      <button class="nav-toggle" id="mmiNavToggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ════════════════ HERO ════════════════ -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <h1>We Train the Teams Behind High-Performance Brands.</h1>
+      <p>Performance-based training. Built for teams who execute for millions.</p>
+      <!-- UPDATE: Change href to your Kajabi quote page URL -->
+      <a href="quote.html" class="btn-red">Start Your Training &rarr;</a>
+      <div class="play-btn" aria-label="Play video">
+        <svg viewBox="0 0 24 24"><polygon points="8,5 20,12 8,19"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════ LOGO BAR ════════════════ -->
+  <section class="logo-bar">
+    <div class="container">
+      <div class="logo-bar-inner">
+        <span>Hearst</span>
+        <span>Citi</span>
+        <span>PayPal</span>
+        <span>Deloitte</span>
+        <span>Google</span>
+        <span>Accenture</span>
+        <span>Tesla</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════ SKILLS ════════════════ -->
+  <section class="skills section">
+    <div class="container">
+      <div class="skills-grid">
+        <div>
+          <div class="section-label">What Your Team Learns</div>
+          <h2 class="section-heading">Your team will earn certification in the only skills that matter.</h2>
+          <ul class="skills-list">
+            <li>
+              <span class="check-icon"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></span>
+              <span>Building funnels that convert at every stage of the customer journey.</span>
+            </li>
+            <li>
+              <span class="check-icon"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></span>
+              <span>Optimizing campaigns that scale without wasting budget.</span>
+            </li>
+            <li>
+              <span class="check-icon"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></span>
+              <span>Reporting results leadership actually cares about.</span>
+            </li>
+            <li>
+              <span class="check-icon"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></span>
+              <span>It's performance marketing that pays for itself.</span>
+            </li>
+          </ul>
+        </div>
+        <div class="skills-visual">
+          <div class="skills-visual-text">Certification Preview</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════ STATS ════════════════ -->
+  <section class="stats section">
+    <div class="container">
+      <h2 class="section-heading">Trusted by teams who can't afford to be wrong.</h2>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-number">375K+</div>
+          <div class="stat-label">Professionals Trained</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">200+</div>
+          <div class="stat-label">Companies Trust Us</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">6+</div>
+          <div class="stat-label">Certification Tracks</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════ TRAINING ROI ════════════════ -->
+  <section class="training-roi section">
+    <div class="container">
+      <div class="roi-grid">
+        <div class="roi-visual">
+          <div class="roi-visual-header">
+            <h4>Your Performance Summary</h4>
+            <div class="big-num">+147%</div>
+            <p style="font-size:13px;color:var(--text-muted);margin-top:8px;">Average ROI After Training</p>
+          </div>
+          <div class="roi-visual-body">
+            <div class="roi-bar">
+              <div class="roi-bar-label"><span>Conversion Rate</span><span>+62%</span></div>
+              <div class="roi-bar-track"><div class="roi-bar-fill green" style="width:78%"></div></div>
+            </div>
+            <div class="roi-bar">
+              <div class="roi-bar-label"><span>Campaign ROAS</span><span>+89%</span></div>
+              <div class="roi-bar-track"><div class="roi-bar-fill red" style="width:89%"></div></div>
+            </div>
+            <div class="roi-bar">
+              <div class="roi-bar-label"><span>Team Efficiency</span><span>+54%</span></div>
+              <div class="roi-bar-track"><div class="roi-bar-fill blue" style="width:64%"></div></div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="section-label">Real Results</div>
+          <h2 class="section-heading">Training that pays for itself.</h2>
+          <p class="section-sub">Your team won't just learn — they'll execute. Every module is built around real campaigns, real budgets, and real KPIs.</p>
+          <ul class="roi-features">
+            <li>
+              <span class="check-icon"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></span>
+              <span>Immediate application to live campaigns and projects.</span>
+            </li>
+            <li>
+              <span class="check-icon"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></span>
+              <span>Measurable ROI within the first quarter.</span>
+            </li>
+            <li>
+              <span class="check-icon"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></span>
+              <span>Team-wide certifications that prove competency.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════ EXECUTION SYSTEMS ════════════════ -->
+  <section class="execution section">
+    <div class="container">
+      <div class="execution-grid">
+        <div>
+          <div class="section-label">Our Approach</div>
+          <h2 class="section-heading">We train execution systems, not just skills.</h2>
+          <p class="section-sub" style="margin-bottom:24px;">We don't teach theory. We build systems your team can deploy on day one.</p>
+          <ul class="execution-list">
+            <li>
+              <span class="check-icon"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></span>
+              <span>Campaign frameworks used by 8-figure brands.</span>
+            </li>
+            <li>
+              <span class="check-icon"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></span>
+              <span>Templates and SOPs your team can use immediately.</span>
+            </li>
+            <li>
+              <span class="check-icon"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></span>
+              <span>Real case studies with actual performance data.</span>
+            </li>
+            <li>
+              <span class="check-icon"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></span>
+              <span>Hands-on projects graded by industry practitioners.</span>
+            </li>
+          </ul>
+        </div>
+        <div class="execution-visual">
+          <div class="mini-dashboard">
+            <div class="mini-dashboard-row"><span>Campaign Setup</span><span>Complete</span></div>
+            <div class="mini-dashboard-row"><span>Ad Creative</span><span>92%</span></div>
+            <div class="mini-dashboard-row"><span>Landing Pages</span><span>Live</span></div>
+            <div class="mini-dashboard-row"><span>Tracking</span><span>Active</span></div>
+            <div class="mini-dashboard-row"><span>Reporting</span><span>Automated</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════ CERTIFICATIONS ════════════════ -->
+  <section class="certifications section">
+    <div class="container">
+      <div class="cert-header">
+        <div class="section-label">Training Program Details &bull; What's Included</div>
+        <h2 class="section-heading">Certification tracks</h2>
+        <p class="section-sub" style="margin:0 auto;">Each certification is designed to build real execution skills your team can deploy immediately.</p>
+      </div>
+      <div class="cert-grid">
+        <div class="cert-card">
+          <div class="cert-card-img paid-media"><span class="cert-card-img-label">Module 01</span></div>
+          <div class="cert-card-body"><h4>Paid Media 101</h4><div class="cert-card-meta"><span>6 Weeks</span><span>Self-Paced</span></div></div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-card-img analytics"><span class="cert-card-img-label">Module 02</span></div>
+          <div class="cert-card-body"><h4>Analytics &amp; Reporting</h4><div class="cert-card-meta"><span>4 Weeks</span><span>Self-Paced</span></div></div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-card-img strategy"><span class="cert-card-img-label">Module 03</span></div>
+          <div class="cert-card-body"><h4>Strategy &amp; Innovation</h4><div class="cert-card-meta"><span>8 Weeks</span><span>Hybrid</span></div></div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-card-img social"><span class="cert-card-img-label">Module 04</span></div>
+          <div class="cert-card-body"><h4>Social Media Mastery</h4><div class="cert-card-meta"><span>5 Weeks</span><span>Self-Paced</span></div></div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-card-img email"><span class="cert-card-img-label">Module 05</span></div>
+          <div class="cert-card-body"><h4>Email &amp; Automation</h4><div class="cert-card-meta"><span>4 Weeks</span><span>Self-Paced</span></div></div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-card-img advanced"><span class="cert-card-img-label">Module 06</span></div>
+          <div class="cert-card-body"><h4>Advanced Performance</h4><div class="cert-card-meta"><span>10 Weeks</span><span>Hybrid</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════ RESULTS / TESTIMONIALS ════════════════ -->
+  <section class="results section">
+    <div class="container">
+      <div class="results-header">
+        <div class="section-label">Case Studies</div>
+        <h2 class="section-heading">Results that speak for themselves.</h2>
+      </div>
+      <div class="results-grid">
+        <div class="result-card">
+          <div class="result-card-metric">+312%</div>
+          <div class="result-card-metric-label">Increase in ROAS</div>
+          <p class="result-card-quote">"Our paid media team went from guessing to executing with precision. The ROI was clear within 30 days."</p>
+          <div class="result-card-author">
+            <div class="result-card-avatar">JR</div>
+            <div><div class="result-card-name">Jessica Reynolds</div><div class="result-card-role">VP of Marketing, TechScale Inc.</div></div>
+          </div>
+        </div>
+        <div class="result-card">
+          <div class="result-card-metric">-47%</div>
+          <div class="result-card-metric-label">Reduction in CAC</div>
+          <p class="result-card-quote">"We cut our customer acquisition cost nearly in half. The frameworks changed how our entire team operates."</p>
+          <div class="result-card-author">
+            <div class="result-card-avatar">MK</div>
+            <div><div class="result-card-name">Marcus Kim</div><div class="result-card-role">CMO, GrowthPath</div></div>
+          </div>
+        </div>
+        <div class="result-card">
+          <div class="result-card-metric">+89%</div>
+          <div class="result-card-metric-label">Team Efficiency Gain</div>
+          <p class="result-card-quote">"The systems and templates alone saved us 20+ hours per week. This wasn't just training — it was transformation."</p>
+          <div class="result-card-author">
+            <div class="result-card-avatar">SL</div>
+            <div><div class="result-card-name">Sarah Lawson</div><div class="result-card-role">Director of Growth, MediaForge</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════ PRICING ════════════════ -->
+  <section class="pricing section" id="pricing">
+    <div class="container">
+      <div class="pricing-header">
+        <div class="section-label">Pricing</div>
+        <h2 class="section-heading">Custom training plans for your team.</h2>
+      </div>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div class="price-card-label">Team Training</div>
+          <h3>Team Training</h3>
+          <p class="price-desc">For teams who want consistent execution across every channel.</p>
+          <div class="price-amount">Starting at <span>$4,000</span></div>
+          <div class="price-cta">
+            <!-- UPDATE: Change href to your Kajabi quote page URL -->
+            <a href="quote.html" class="btn-red" style="width:100%;justify-content:center;">Request a Quote &rarr;</a>
+          </div>
+          <ul class="price-features">
+            <li><span class="check-icon"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></span><span>Up to 10 seats</span></li>
+            <li><span class="check-icon"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></span><span>Full platform access</span></li>
+            <li><span class="check-icon"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></span><span>All certifications included</span></li>
+            <li><span class="check-icon"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></span><span>Templates. Frameworks. Real case work.</span></li>
+          </ul>
+        </div>
+        <div class="price-card">
+          <div class="price-card-label">Custom Program</div>
+          <h3>Custom Team Training</h3>
+          <p class="price-desc">For brands that want precision-built training for their exact needs.</p>
+          <div class="price-amount">Starting at <span>$10,000</span></div>
+          <div class="price-cta">
+            <!-- UPDATE: Change href to your Kajabi quote page URL + ?type=custom -->
+            <a href="quote.html?type=custom" class="btn-outline" style="width:100%;justify-content:center;">Build a Custom Program &rarr;</a>
+          </div>
+          <ul class="price-features">
+            <li><span class="check-icon"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></span><span>Custom curriculum design</span></li>
+            <li><span class="check-icon"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></span><span>Live workshops (on-site or virtual)</span></li>
+            <li><span class="check-icon"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></span><span>Custom certifications</span></li>
+            <li><span class="check-icon"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></span><span>Ongoing advisory support</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════ BUILT FOR TEAMS ════════════════ -->
+  <section class="built-for section">
+    <div class="container">
+      <div class="built-for-header">
+        <h2 class="section-heading">Built for the teams that stand the pressure.</h2>
+      </div>
+      <div class="built-for-grid">
+        <div class="built-for-card">
+          <h4>For In-House Teams</h4>
+          <h3>Marketing Teams &amp; CMOs</h3>
+          <p>Give your team the frameworks to execute at scale. Stop relying on agencies for what your team should own — media buying, funnel optimization, and performance reporting.</p>
+        </div>
+        <div class="built-for-card">
+          <h4>For External Teams</h4>
+          <h3>Agencies &amp; Consulting Teams</h3>
+          <p>Upskill your delivery teams so every client gets the same standard of excellence. Build internal certifications that set your agency apart.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════ INSTRUCTORS ════════════════ -->
+  <section class="instructors section">
+    <div class="container">
+      <div class="instructors-header">
+        <div class="section-label">Meet the Team</div>
+        <h2 class="section-heading">Instructors</h2>
+        <p class="section-sub" style="margin:0 auto;">Industry practitioners who've managed millions in ad spend and led teams at top brands.</p>
+      </div>
+      <div class="instructors-grid">
+        <div class="instructor-card">
+          <div class="instructor-avatar">AJ</div>
+          <h4>Alex Johnson</h4>
+          <p>Performance Marketing</p>
+        </div>
+        <div class="instructor-card">
+          <div class="instructor-avatar">RM</div>
+          <h4>Rachel Martinez</h4>
+          <p>Paid Media Strategy</p>
+        </div>
+        <div class="instructor-card">
+          <div class="instructor-avatar">DW</div>
+          <h4>David Wu</h4>
+          <p>Analytics &amp; Data</p>
+        </div>
+        <div class="instructor-card">
+          <div class="instructor-avatar">KP</div>
+          <h4>Karen Patel</h4>
+          <p>Growth &amp; Innovation</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════ FINAL CTA ════════════════ -->
+  <section class="final-cta">
+    <div class="container">
+      <h2 class="section-heading">Ready to build a team that performs?</h2>
+      <p>Get a custom training plan for your team. Start seeing results in weeks, not months.</p>
+      <div class="cta-buttons">
+        <!-- UPDATE: Change hrefs to your Kajabi quote page URLs -->
+        <a href="quote.html" class="btn-red">Request a Quote &rarr;</a>
+        <a href="quote.html?type=custom" class="btn-outline">Build a Custom Program &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════ FOOTER ════════════════ -->
+  <footer class="mmi-footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="#">Certifications</a>
+        <a href="#">Resources</a>
+        <a href="#">Membership</a>
+        <a href="#">Team Training</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms</a>
+      </div>
+      <p>&copy; 2026 The Modern Marketing Institute. All rights reserved.</p>
+    </div>
+  </footer>
+
+</div><!-- /.mmi -->
+
+<!-- ════════════════ SCRIPTS ════════════════ -->
+<script>
+  // Mobile nav toggle
+  document.getElementById('mmiNavToggle').addEventListener('click', function() {
+    document.getElementById('mmiNavLinks').classList.toggle('open');
+  });
+
+  // Animate cards on scroll
+  var mmiObserver = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.mmi .stat-card, .mmi .cert-card, .mmi .result-card, .mmi .price-card').forEach(function(el) {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity .6s ease, transform .6s ease';
+    mmiObserver.observe(el);
+  });
+</script>

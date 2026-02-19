@@ -1,0 +1,591 @@
+<!--
+============================================================
+KAJABI TEMPLATE — Team Training Request (Quote Form)
+============================================================
+HOW TO USE:
+1. Kajabi → Website → Pages → Add New Page → Choose "Blank"
+2. Add a "Custom Code" section (the </> icon)
+3. Select all the default code in the editor → Delete it
+4. Paste THIS ENTIRE FILE into the code editor
+5. Save & Publish
+
+FORM SUBMISSION:
+By default this form logs to console + shows a success message.
+To capture leads, do ONE of:
+  A) Replace the fetch() URL with a Zapier/Make webhook URL
+  B) Use Kajabi's native form (replace this form with a Kajabi
+     form block and keep just the surrounding styles)
+  C) Connect to any backend API endpoint
+
+LINKS TO UPDATE:
+- "Back to Team Training" link → your Kajabi landing page URL
+- Nav logo link               → your Kajabi homepage URL
+============================================================
+-->
+
+<!-- Hide Kajabi chrome (header, footer, navigation) -->
+<style>
+  .kj-template-header,
+  .kj-template-footer,
+  header.header,
+  footer.footer,
+  .kj-nav,
+  .kj-header { display: none !important; }
+  body, .kj-template, .kj-page {
+    background: #0B0B0F !important;
+    padding: 0 !important; margin: 0 !important;
+  }
+  .kj-section { padding: 0 !important; max-width: 100% !important; }
+  .kj-row, .kj-col { padding: 0 !important; max-width: 100% !important; }
+</style>
+
+<!-- Google Fonts -->
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+</style>
+
+<style>
+  /* ── RESET & BASE ────────────────────────────────── */
+  .mmi-q *, .mmi-q *::before, .mmi-q *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  .mmi-q {
+    font-family: 'Inter', sans-serif; background: #0B0B0F; color: #FFFFFF;
+    line-height: 1.6; -webkit-font-smoothing: antialiased; min-height: 100vh;
+  }
+  .mmi-q a { text-decoration: none; color: inherit; }
+
+  /* ── VARIABLES ────────────────────────────────────── */
+  .mmi-q {
+    --red: #E63946;
+    --red-hover: #D12A36;
+    --bg: #0B0B0F;
+    --bg-card: #141419;
+    --border: #2A2A35;
+    --text: #FFFFFF;
+    --text-muted: #9A9AAF;
+    --max-width: 1200px;
+  }
+
+  /* ── NAV ────────────────────────────────────────── */
+  .mmi-q .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(11,11,15,.85);
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255,255,255,.06);
+  }
+  .mmi-q .nav-inner {
+    max-width: var(--max-width); margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: center; justify-content: space-between; height: 72px;
+  }
+  .mmi-q .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    font-weight: 800; font-size: 13px; letter-spacing: 2px; text-transform: uppercase;
+  }
+  .mmi-q .nav-logo-icon {
+    width: 36px; height: 36px; background: var(--red); border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 18px;
+  }
+  .mmi-q .nav-back {
+    font-size: 14px; font-weight: 600; color: var(--text-muted);
+    display: flex; align-items: center; gap: 8px; transition: color .2s;
+  }
+  .mmi-q .nav-back:hover { color: #fff; }
+
+  /* ── PAGE LAYOUT ─────────────────────────────────── */
+  .mmi-q .quote-page {
+    min-height: 100vh; padding: 112px 24px 80px;
+    display: flex; align-items: flex-start; justify-content: center;
+  }
+  .mmi-q .quote-wrapper {
+    max-width: 1100px; width: 100%;
+    display: grid; grid-template-columns: 1fr 1.2fr; gap: 64px; align-items: start;
+  }
+
+  /* ── LEFT: INFO PANEL ────────────────────────────── */
+  .mmi-q .quote-info { padding-top: 20px; position: sticky; top: 100px; }
+  .mmi-q .label {
+    font-size: 11px; font-weight: 700; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--red); margin-bottom: 16px;
+  }
+  .mmi-q .quote-info h1 {
+    font-size: clamp(30px, 3.5vw, 44px); font-weight: 900;
+    line-height: 1.1; letter-spacing: -1px; margin-bottom: 20px; color: #fff;
+  }
+  .mmi-q .quote-info > p {
+    font-size: 17px; color: var(--text-muted); line-height: 1.7; margin-bottom: 32px;
+  }
+  .mmi-q .quote-benefits { list-style: none; }
+  .mmi-q .quote-benefits li {
+    display: flex; align-items: flex-start; gap: 14px;
+    padding: 10px 0; font-size: 15px; color: var(--text-muted); line-height: 1.5;
+  }
+  .mmi-q .check-icon {
+    flex-shrink: 0; width: 24px; height: 24px; background: var(--red);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    margin-top: 1px;
+  }
+  .mmi-q .check-icon svg { width: 14px; height: 14px; fill: #fff; }
+  .mmi-q .trust-block {
+    margin-top: 40px; padding-top: 32px;
+    border-top: 1px solid rgba(255,255,255,.06);
+  }
+  .mmi-q .trust-block .trust-label {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 2px;
+    color: var(--text-muted); margin-bottom: 16px; font-weight: 600;
+  }
+  .mmi-q .trust-logos { display: flex; gap: 24px; flex-wrap: wrap; opacity: .35; }
+  .mmi-q .trust-logos span {
+    font-size: 14px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+  }
+
+  /* ── RIGHT: FORM CARD (Glowing Neon Effect) ─────── */
+  .mmi-q .form-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(230,57,70,.25);
+    border-radius: 20px; padding: 44px 40px;
+    position: relative;
+    box-shadow:
+      0 0 20px rgba(230,57,70,.08), 0 0 60px rgba(230,57,70,.04),
+      0 0 120px rgba(230,57,70,.02), inset 0 1px 0 rgba(255,255,255,.05);
+    animation: mmiFormGlow 4s ease-in-out infinite alternate;
+  }
+  .mmi-q .form-card::before {
+    content: ''; position: absolute; inset: -1px; border-radius: 21px;
+    background: linear-gradient(135deg, rgba(230,57,70,.3), rgba(230,57,70,.05) 40%, rgba(78,205,196,.1) 60%, rgba(230,57,70,.2));
+    z-index: -1; opacity: .6;
+    animation: mmiBorderGlow 4s ease-in-out infinite alternate;
+  }
+  .mmi-q .form-card::after {
+    content: ''; position: absolute; top: -40%; left: -20%; right: -20%; height: 200%;
+    background: radial-gradient(ellipse at 50% 0%, rgba(230,57,70,.06) 0%, transparent 60%);
+    pointer-events: none; z-index: -1;
+  }
+  @keyframes mmiFormGlow {
+    0% { box-shadow: 0 0 20px rgba(230,57,70,.08), 0 0 60px rgba(230,57,70,.04), 0 0 120px rgba(230,57,70,.02), inset 0 1px 0 rgba(255,255,255,.05); }
+    100% { box-shadow: 0 0 30px rgba(230,57,70,.12), 0 0 80px rgba(230,57,70,.06), 0 0 140px rgba(230,57,70,.03), inset 0 1px 0 rgba(255,255,255,.08); }
+  }
+  @keyframes mmiBorderGlow {
+    0% { opacity: .4; }
+    100% { opacity: .7; }
+  }
+  .mmi-q .form-card h2 { font-size: 24px; font-weight: 800; margin-bottom: 6px; color: #fff; }
+  .mmi-q .form-card .form-sub {
+    font-size: 15px; color: var(--text-muted); margin-bottom: 32px; line-height: 1.5;
+  }
+
+  /* ── FORM ELEMENTS ───────────────────────────────── */
+  .mmi-q .fg { margin-bottom: 22px; }
+  .mmi-q .fg label {
+    display: block; font-size: 13px; font-weight: 600;
+    letter-spacing: .3px; margin-bottom: 8px; color: #ccc;
+  }
+  .mmi-q .fg .req { color: var(--red); margin-left: 2px; }
+  .mmi-q .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+  .mmi-q input[type="text"],
+  .mmi-q input[type="email"],
+  .mmi-q input[type="tel"],
+  .mmi-q select,
+  .mmi-q textarea {
+    width: 100%; padding: 14px 16px;
+    background: rgba(255,255,255,.04);
+    border: 1px solid var(--border);
+    border-radius: 10px; color: #fff;
+    font-family: 'Inter', sans-serif; font-size: 15px;
+    transition: border-color .2s, background .2s;
+    outline: none; -webkit-appearance: none;
+  }
+  .mmi-q input::placeholder, .mmi-q textarea::placeholder { color: #555; }
+  .mmi-q input:focus, .mmi-q select:focus, .mmi-q textarea:focus {
+    border-color: var(--red); background: rgba(255,255,255,.06);
+    box-shadow: 0 0 0 3px rgba(230,57,70,.12), 0 0 20px rgba(230,57,70,.06);
+  }
+  .mmi-q select {
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%239A9AAF' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 6l3.5 4 3.5-4z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 16px center;
+    padding-right: 44px;
+  }
+  .mmi-q select option { background: #1a1a22; color: #fff; }
+  .mmi-q textarea { min-height: 110px; resize: vertical; }
+
+  /* Radio / Toggle Cards */
+  .mmi-q .toggle-group { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .mmi-q .toggle-option { position: relative; cursor: pointer; }
+  .mmi-q .toggle-option input { position: absolute; opacity: 0; pointer-events: none; }
+  .mmi-q .toggle-option .tl {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 16px 12px; text-align: center;
+    background: rgba(255,255,255,.03); border: 1px solid var(--border);
+    border-radius: 10px; transition: border-color .2s, background .2s; min-height: 72px;
+  }
+  .mmi-q .toggle-option .tl .tl-title { font-size: 14px; font-weight: 700; margin-bottom: 2px; line-height: 1.3; }
+  .mmi-q .toggle-option .tl .tl-sub { font-size: 11px; color: var(--text-muted); line-height: 1.3; }
+  .mmi-q .toggle-option input:checked + .tl {
+    border-color: var(--red); background: rgba(230,57,70,.08);
+    box-shadow: 0 0 12px rgba(230,57,70,.15), inset 0 0 12px rgba(230,57,70,.05);
+  }
+  .mmi-q .toggle-option:hover .tl { border-color: rgba(255,255,255,.15); }
+
+  /* Team size pills */
+  .mmi-q .size-group { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .mmi-q .size-group-5 { grid-template-columns: repeat(5, 1fr); }
+  .mmi-q .size-option { position: relative; cursor: pointer; }
+  .mmi-q .size-option input { position: absolute; opacity: 0; pointer-events: none; }
+  .mmi-q .size-option .sl {
+    display: flex; align-items: center; justify-content: center;
+    padding: 14px 8px; text-align: center;
+    background: rgba(255,255,255,.03); border: 1px solid var(--border);
+    border-radius: 10px; font-size: 15px; font-weight: 600; transition: .2s;
+  }
+  .mmi-q .size-option input:checked + .sl {
+    border-color: var(--red); background: rgba(230,57,70,.08);
+    box-shadow: 0 0 12px rgba(230,57,70,.15), inset 0 0 12px rgba(230,57,70,.05);
+  }
+  .mmi-q .size-option:hover .sl { border-color: rgba(255,255,255,.15); }
+
+  /* Divider */
+  .mmi-q .form-divider { height: 1px; background: rgba(255,255,255,.06); margin: 28px 0; }
+
+  /* Submit */
+  .mmi-q .btn-submit {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; padding: 17px 24px;
+    background: var(--red); color: #fff; border: none; border-radius: 10px;
+    font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 700;
+    letter-spacing: .5px; cursor: pointer;
+    transition: background .2s, transform .1s;
+  }
+  .mmi-q .btn-submit:hover {
+    background: var(--red-hover); transform: translateY(-1px);
+    box-shadow: 0 0 20px rgba(230,57,70,.3), 0 0 60px rgba(230,57,70,.1);
+  }
+  .mmi-q .btn-submit:active { transform: translateY(0); box-shadow: none; }
+  .mmi-q .form-note {
+    text-align: center; margin-top: 14px; font-size: 12px; color: var(--text-muted);
+  }
+
+  /* ── SUCCESS STATE ───────────────────────────────── */
+  .mmi-q .success-msg { display: none; text-align: center; padding: 48px 0; }
+  .mmi-q .success-msg.active { display: block; }
+  .mmi-q .success-check {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: rgba(78,205,196,.12); margin: 0 auto 24px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .mmi-q .success-check svg { width: 36px; height: 36px; }
+  .mmi-q .success-msg h3 { font-size: 24px; font-weight: 800; margin-bottom: 12px; color: #fff; }
+  .mmi-q .success-msg p { font-size: 15px; color: var(--text-muted); line-height: 1.7; max-width: 380px; margin: 0 auto; }
+
+  /* ── RESPONSIVE ───────────────────────────────────── */
+  @media (max-width: 860px) {
+    .mmi-q .quote-wrapper { grid-template-columns: 1fr; gap: 40px; }
+    .mmi-q .quote-info { position: static; }
+    .mmi-q .form-card { padding: 32px 24px; }
+    .mmi-q .row2 { grid-template-columns: 1fr; }
+    .mmi-q .toggle-group { grid-template-columns: 1fr; }
+    .mmi-q .size-group { grid-template-columns: repeat(2, 1fr); }
+    .mmi-q .size-group-5 { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 480px) {
+    .mmi-q .size-group, .mmi-q .size-group-5 { grid-template-columns: repeat(2, 1fr); }
+    .mmi-q .form-card { padding: 28px 20px; }
+  }
+</style>
+
+<!-- ============================================================ -->
+<!-- PAGE CONTENT — All wrapped in .mmi-q for CSS scoping         -->
+<!-- ============================================================ -->
+<div class="mmi-q">
+
+  <!-- ══════════ NAVIGATION ══════════ -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <!-- UPDATE: Change href to your Kajabi homepage URL -->
+      <a href="#" class="nav-logo">
+        <div class="nav-logo-icon">M</div>
+        <span>The Modern Marketing Institute</span>
+      </a>
+      <!-- UPDATE: Change href to your Kajabi landing page URL -->
+      <a href="#" class="nav-back">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+        Back to Team Training
+      </a>
+    </div>
+  </nav>
+
+  <!-- ══════════ QUOTE PAGE ══════════ -->
+  <section class="quote-page">
+    <div class="quote-wrapper">
+
+      <!-- ───── LEFT: INFO ───── -->
+      <div class="quote-info">
+        <div class="label">Team Training Request</div>
+        <h1>Let's build a training plan for your team.</h1>
+        <p>Tell us about your team and goals. We'll put together a custom proposal within 48 hours.</p>
+
+        <ul class="quote-benefits">
+          <li>
+            <span class="check-icon"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" fill="#fff"/></svg></span>
+            <span>Custom proposal tailored to your team size &amp; goals</span>
+          </li>
+          <li>
+            <span class="check-icon"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" fill="#fff"/></svg></span>
+            <span>No commitment — explore your options first</span>
+          </li>
+          <li>
+            <span class="check-icon"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" fill="#fff"/></svg></span>
+            <span>Response within 48 business hours</span>
+          </li>
+          <li>
+            <span class="check-icon"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" fill="#fff"/></svg></span>
+            <span>Flexible pricing for teams of any size</span>
+          </li>
+        </ul>
+
+        <div class="trust-block">
+          <p class="trust-label">Trusted by teams at</p>
+          <div class="trust-logos">
+            <span>Hearst</span>
+            <span>Citi</span>
+            <span>PayPal</span>
+            <span>Google</span>
+            <span>Tesla</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ───── RIGHT: FORM ───── -->
+      <div class="form-card">
+        <h2>Team Training Request</h2>
+        <p class="form-sub">Tell us about your team and we'll build a custom training proposal within 48 hours.</p>
+
+        <form id="mmiQuoteForm" novalidate>
+
+          <!-- 1. TRAINING TYPE -->
+          <div class="fg">
+            <label>What type of training? <span class="req">*</span></label>
+            <div class="toggle-group">
+              <label class="toggle-option">
+                <input type="radio" name="training_type" value="Ready-Made Training" required />
+                <div class="tl">
+                  <span class="tl-title">Ready-Made</span>
+                  <span class="tl-sub">Starting at $4,000</span>
+                </div>
+              </label>
+              <label class="toggle-option">
+                <input type="radio" name="training_type" value="Custom Training" />
+                <div class="tl">
+                  <span class="tl-title">Custom</span>
+                  <span class="tl-sub">Starting at $10,000</span>
+                </div>
+              </label>
+              <label class="toggle-option">
+                <input type="radio" name="training_type" value="Not Sure Yet" />
+                <div class="tl">
+                  <span class="tl-title">Not Sure</span>
+                  <span class="tl-sub">Help me decide</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-divider"></div>
+
+          <!-- 2 & 3. NAME -->
+          <div class="fg">
+            <div class="row2">
+              <div>
+                <label>First Name <span class="req">*</span></label>
+                <input type="text" name="first_name" placeholder="John" required />
+              </div>
+              <div>
+                <label>Last Name <span class="req">*</span></label>
+                <input type="text" name="last_name" placeholder="Smith" required />
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. EMAIL -->
+          <div class="fg">
+            <label>Work Email <span class="req">*</span></label>
+            <input type="email" name="email" placeholder="john@company.com" required />
+          </div>
+
+          <!-- 5. PHONE -->
+          <div class="fg">
+            <label>Phone Number</label>
+            <input type="tel" name="phone" placeholder="+1 (555) 000-0000" />
+          </div>
+
+          <!-- 6. COMPANY NAME -->
+          <div class="fg">
+            <label>Company Name <span class="req">*</span></label>
+            <input type="text" name="company" placeholder="Acme Inc." required />
+          </div>
+
+          <div class="form-divider"></div>
+
+          <!-- 7. ROLE -->
+          <div class="fg">
+            <label>Your Role <span class="req">*</span></label>
+            <select name="role" required>
+              <option value="" disabled selected>Select your role</option>
+              <option value="CMO / VP of Marketing">CMO / VP of Marketing</option>
+              <option value="Marketing Director / Manager">Marketing Director / Manager</option>
+              <option value="Business Owner / Founder">Business Owner / Founder</option>
+              <option value="HR / L&D">HR / L&amp;D</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <!-- 8. INDUSTRY -->
+          <div class="fg">
+            <label>Industry <span class="req">*</span></label>
+            <select name="industry" required>
+              <option value="" disabled selected>Select your industry</option>
+              <option value="E-Commerce / DTC">E-Commerce / DTC</option>
+              <option value="SaaS / Technology">SaaS / Technology</option>
+              <option value="Healthcare / Pharma">Healthcare / Pharma</option>
+              <option value="Financial Services">Financial Services</option>
+              <option value="Real Estate">Real Estate</option>
+              <option value="Education">Education</option>
+              <option value="Agency">Agency</option>
+              <option value="Franchise / Multi-Location">Franchise / Multi-Location</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <!-- 9. TEAM SIZE -->
+          <div class="fg">
+            <label>Team Size <span class="req">*</span></label>
+            <div class="size-group size-group-5">
+              <label class="size-option">
+                <input type="radio" name="team_size" value="1-3" required />
+                <div class="sl">1 – 3</div>
+              </label>
+              <label class="size-option">
+                <input type="radio" name="team_size" value="4-10" />
+                <div class="sl">4 – 10</div>
+              </label>
+              <label class="size-option">
+                <input type="radio" name="team_size" value="11-25" />
+                <div class="sl">11 – 25</div>
+              </label>
+              <label class="size-option">
+                <input type="radio" name="team_size" value="26-50" />
+                <div class="sl">26 – 50</div>
+              </label>
+              <label class="size-option">
+                <input type="radio" name="team_size" value="50+" />
+                <div class="sl">50+</div>
+              </label>
+            </div>
+          </div>
+
+          <!-- 10. TRAINING INTEREST -->
+          <div class="fg">
+            <label>Training Interest <span class="req">*</span></label>
+            <select name="training_interest" required>
+              <option value="" disabled selected>What does your team need?</option>
+              <option value="Paid Search & Paid Social">Paid Search &amp; Paid Social</option>
+              <option value="AI-Powered Workflows & Automation">AI-Powered Workflows &amp; Automation</option>
+              <option value="Performance Max Campaign Management">Performance Max Campaign Management</option>
+              <option value="Media Planning & Budget Allocation">Media Planning &amp; Budget Allocation</option>
+              <option value="Analytics & Performance Reporting">Analytics &amp; Performance Reporting</option>
+              <option value="Full Team Training (All Topics)">Full Team Training (All Topics)</option>
+              <option value="Other / Custom">Other / Custom</option>
+            </select>
+          </div>
+
+          <!-- 11. ADDITIONAL NOTES -->
+          <div class="fg">
+            <label>Additional Notes</label>
+            <textarea name="notes" placeholder="Tell us about your team's current skill level, timeline, or specific training goals..."></textarea>
+          </div>
+
+          <!-- SUBMIT -->
+          <button type="submit" class="btn-submit">Submit Training Request &nbsp;&rarr;</button>
+          <p class="form-note">We'll respond within 48 hours. No spam, ever.</p>
+        </form>
+
+        <!-- SUCCESS -->
+        <div class="success-msg" id="mmiSuccessMsg">
+          <div class="success-check">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#4ECDC4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/>
+            </svg>
+          </div>
+          <h3>Training Request Received!</h3>
+          <p>Thank you! Our team will review your details and get back to you within 48 business hours with a custom training proposal.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</div><!-- /.mmi-q -->
+
+<!-- ══════════ SCRIPTS ══════════ -->
+<script>
+  // Auto-select training type from URL param (?type=custom)
+  (function() {
+    var params = new URLSearchParams(window.location.search);
+    var type = params.get('type');
+    if (type === 'custom') {
+      var el = document.querySelector('.mmi-q input[value="Custom Training"]');
+      if (el) el.checked = true;
+    } else if (type === 'ready-made') {
+      var el = document.querySelector('.mmi-q input[value="Ready-Made Training"]');
+      if (el) el.checked = true;
+    }
+  })();
+
+  // Form submit handler
+  // ─────────────────────────────────────────────────────────
+  // TO CONNECT TO KAJABI / ZAPIER / WEBHOOK:
+  //   Replace the console.log below with a fetch() call:
+  //
+  //   fetch('https://hooks.zapier.com/hooks/catch/YOUR_ID/', {
+  //     method: 'POST',
+  //     headers: { 'Content-Type': 'application/json' },
+  //     body: JSON.stringify(data)
+  //   });
+  // ─────────────────────────────────────────────────────────
+  document.getElementById('mmiQuoteForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    // Basic validation
+    var form = this;
+    var required = form.querySelectorAll('[required]');
+    var valid = true;
+    required.forEach(function(field) {
+      if (field.type === 'radio') {
+        var group = form.querySelectorAll('input[name="' + field.name + '"]');
+        var checked = Array.from(group).some(function(r) { return r.checked; });
+        if (!checked) valid = false;
+      } else if (!field.value.trim()) {
+        valid = false;
+        field.style.borderColor = '#E63946';
+      }
+    });
+
+    if (!valid) return;
+
+    // Collect data
+    var fd = new FormData(form);
+    var data = {};
+    fd.forEach(function(v, k) { data[k] = v; });
+    console.log('Quote request:', data);
+
+    // Show success
+    form.style.display = 'none';
+    document.getElementById('mmiSuccessMsg').classList.add('active');
+    document.querySelector('.mmi-q .form-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  // Clear red border on focus
+  document.querySelectorAll('.mmi-q input, .mmi-q select, .mmi-q textarea').forEach(function(el) {
+    el.addEventListener('focus', function() { this.style.borderColor = ''; });
+  });
+</script>
